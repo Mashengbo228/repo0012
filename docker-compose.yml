@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: attribution_review_db
+    environment:
+      POSTGRES_USER: attribution
+      POSTGRES_PASSWORD: attribution_pass
+      POSTGRES_DB: attribution_review
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U attribution -d attribution_review"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
